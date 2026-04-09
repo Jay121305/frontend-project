@@ -1,26 +1,209 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #e8e8e8;
   --foreground: #171717;
+  --accent-blue: #2196F3;
+  --accent-red: #e53935;
+  --paper-white: #ffffff;
+  --paper-shadow: rgba(0, 0, 0, 0.15);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(33, 150, 243, 0.3);
+}
+
+/* Focus ring styles */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Spiral binding effect */
+.spiral-binding {
+  position: relative;
+}
+
+.spiral-binding::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 24px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    transparent 2%,
+    #374151 2%, 
+    #374151 3.5%,
+    transparent 3.5%,
+    transparent 6%
+  );
+  background-size: 5% 100%;
+  z-index: 20;
+}
+
+/* Metal ring effect */
+.spiral-ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 50%, #4b5563 100%);
+  box-shadow: 
+    inset 0 1px 2px rgba(255,255,255,0.5),
+    inset 0 -1px 2px rgba(0,0,0,0.3),
+    0 2px 4px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.spiral-ring::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--background);
+}
+
+/* Paper shadow effect */
+.paper-shadow {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 10px 20px -5px rgba(0, 0, 0, 0.15),
+    0 25px 50px -12px rgba(0, 0, 0, 0.1);
+}
+
+/* Wall calendar hook */
+.calendar-hook {
+  width: 40px;
+  height: 20px;
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 50%, #374151 100%);
+  border-radius: 0 0 50% 50%;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.calendar-hook::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border: 4px solid #4b5563;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Lined paper effect for notes */
+.lined-paper {
+  background-image: 
+    linear-gradient(transparent 0px, transparent 27px, #d1d5db 27px, #d1d5db 28px);
+  background-size: 100% 28px;
+  line-height: 28px;
+}
+
+/* Animation for page flip */
+@keyframes page-flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+.animate-page-flip {
+  animation: page-flip 0.6s ease-in-out;
+}
+
+/* Geometric shape clip paths */
+.geometric-accent {
+  clip-path: polygon(0 60%, 100% 40%, 100% 100%, 0% 100%);
+}
+
+.geometric-accent-top {
+  clip-path: polygon(60% 0, 100% 0, 100% 100%, 80% 100%);
+}
+
+/* Touch-friendly tap highlight */
+@media (hover: none) {
+  button,
+  a {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Day cell hover effect */
+.day-cell:hover {
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+/* Selection range styling */
+.range-start {
+  border-radius: 50% 0 0 50%;
+}
+
+.range-end {
+  border-radius: 0 50% 50% 0;
+}
+
+.range-middle {
+  border-radius: 0;
 }
